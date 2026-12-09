@@ -4,7 +4,8 @@ class Board:
         self.size = 10
         self.grid = [["#" for colu in range(self.size)] 
                      for row in range(self.size)]
-   
+        self.ships = {}
+        
     def display_board(self):
         print("  ", end="")
         
@@ -36,8 +37,11 @@ class Board:
             return False
         
         return True
-
+    
     def place_ship(self, ship, row, colu, orientation):
+        if ship in self.ships.values():
+            return False
+        
         if orientation not in ("H", "V"):
             return False
 
@@ -87,8 +91,9 @@ class Board:
                 return f"You sunk the {ship.name}!"
 
             return "Hit!"
-    
+
         else:
             self.grid[row][colu] = "O"
             return "Miss!"
-        
+
+    
