@@ -37,8 +37,58 @@ class Board:
         
         return True
 
-    def place_ship():
-        pass
+    def place_ship(self, ship, row, colu, orientation):
+        if orientation not in ("H", "V"):
+            return False
 
-    def receive_attack():
-        pass
+        if not self.valid_coordinates(row, colu):
+            return False
+
+        coordinates = []
+
+        for i in range(ship.size):
+            if orientation == "H":
+                r = row
+                c = colu + i
+            else:
+                r = row + i
+                c = colu
+
+            if not self.valid_coordinates(r, c):
+                return False
+
+            if self.grid[r][c] != "#":
+                return False
+
+            coordinates.append((r, c))
+
+        for r, c in coordinates:
+            self.grid[r][c] = "S"
+            self.ships[(r, c)] = ship
+
+        return True
+
+    def receive_attack(self, row, colu):
+        if not self.valid_coordinates(row, colu):
+            return "Invalid coordinates"
+
+        if self.grid[row][colu] in ("X", "O"):
+            return "Coordinate already attacked"
+
+        if self.grid[row][colu] == "S":
+            self.grid[row][colu] = "X"
+
+            ship = self.ships[(row, colu)]
+            ship.hits.add((row, colu))
+
+            status = ship.check_status()
+
+            if status == "Sunk":
+                return f"You sunk the {ship.name}!"
+
+            return "Hit!"
+    
+        else:
+            self.grid[row][colu] = "O"
+            return "Miss!"
+        
