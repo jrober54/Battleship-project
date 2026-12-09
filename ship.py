@@ -22,34 +22,79 @@ class Ship:
             self, 
             target_cords =None, 
             orientation ="H", 
-            opponent_ship_cords= None,
+            enemy_board= None,
             friendly_ship=None, 
-            board_size = 10,
+            friendly_board = None,
     ):
         if self.check_status() == "Sunk":
             return {"success": False, "message": f"{self.name} is sunk and cannout use its ability"}
         if self.ability_used:
             return{"success": False, "message": f"{self.name}'s ability has already been used"}
-        opponent_cords = set(enemy_board.keys()) if enemy_board else set()
 
         if self.name == "Aircraft Carrier":
-           targets = set()
+            row, colu = target_cords
+            targets = set()
 
-           for i in range(3):
-               if direction == "H":
-                   r, c = row, colu + i
-               else:
-                   r, c = row + i, colu
+            for i in range(3):
+                if orientation == "H":
+                    r, c = row, colu + i
+                else:
+                    r, c = row + i, colu
 
-               if opponent_cords.valid_cords(r, c):
-                   targets.add((r, c))
+                if enemy_board.valid_coordinates(r, c):
+                    targets.add((r,c))
 
-        detected = set()
-        for r, c in targets:
-            if enemy_board.grid[r][c]== "S":
-                detected.add((r,c))
+            detected = set()
+            for r, c in targets:
+                if enemy_board.grid[r][c] == "S":
+                    detected.add((r,c))
+            self.ability_used = True
+            if detected:
+                return{"success": True, "message": f"Scan Result: ship detected at {detected}"}
+            else:
+                return{"success":True, "message": "Scan Result: no ship detected"}
+        
+        if self.name == "Submarine":
+            row, colu = target_cords
+            targets = set()
 
-        self.ability_used = True
+            for r in range(row, row + 2):
+                for c in range(colu, colu + 2):
+                   if enemy_board.valid_coordinates(r,c):
+                       targets.add((r, c))
+
+            detected = False
+            for r, c in targets:
+                if enemy_board.grid[r][c] == "S":
+                    detected = True
+
+            self.ability_used = True
+
+            if detected:
+                return{"success": True, "message": "Sonar Result: Contact made"}
+            else:
+                return{"success": True, "message": "Sonar Result: no contacts"}
+
+        if self.name == "Cruiser":
+            if friendly_ship is None or friendly_ship.check_status() != "Damaged":
+                return {"success": False, "message": "Ship can't be repaired "}
+
+            r, c = friendly_ship.hits.pop()
+            friendly_ship.check_status()
+            if friendly_board is not None:
+                friendly_board.grid[r][c] = "S"
+            self.ability_used = True
+
+            return {"success": True, "message": f"Repaired 1 hit on {friendly_ship.name}"}
+
+        if self.name == "Battleship":
+            self.ability_used = True
+            return {"success": True, "message": "Battleship firing two shots"}
+
+        if self.name == "Destroyer":
+            self.ability_used = True
+            return{"success": True, "message": "Destroyer dodged the hit "}
+
          
 
         
