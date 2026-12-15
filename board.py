@@ -5,6 +5,7 @@ class Board:
         self.grid = [["#" for colu in range(self.size)] 
                      for row in range(self.size)]
         self.ships = {}
+        self.attacked = set()
         
     def display_board(self):
         print("  ", end="")
@@ -75,14 +76,20 @@ class Board:
     def receive_attack(self, row, colu):
         if not self.valid_coordinates(row, colu):
             return "Invalid coordinates"
-
-        if self.grid[row][colu] in ("X", "O"):
+        
+        if (row, colu) in self.attacked:
             return "Coordinate already attacked"
+        
+        self.attacked.add((row, colu))
 
         if self.grid[row][colu] == "S":
-            self.grid[row][colu] = "X"
-
             ship = self.ships[(row, colu)]
+            
+            if ship.name == "Destroyer" and not ship.ability_used:
+                ship.ability_used = True
+                return "Destroyer dodged the attack!"
+            
+            self.grid[row][colu] = "X"
             ship.hits.add((row, colu))
 
             status = ship.check_status()
