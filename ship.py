@@ -15,7 +15,7 @@ class Ship:
         elif self.hp < self.size:
             self.status = "Damaged"
         else:
-            self.status = "Undamaged"
+            self.status = "Afloat"
         return self.status
     
     def activate_ability(
@@ -88,10 +88,17 @@ class Ship:
             return {"success": True, "message": f"Repaired 1 hit on {friendly_ship.name}"}
 
         if self.name == "Battleship":
+            if not target_cords or len(set(target_cords)) != 2:
+                return {"success": False, "message": "Pick 2 coordinates"}
+
+            results = [enemy_board.receive_attack(r, c) for r, c in target_cords]
             self.ability_used = True
-            return {"success": True, "message": "Battleship firing two shots"}
+            return {"success": True, "message": f"Battleship firing: {' | '.join(results)}"}
 
         if self.name == "Destroyer":
             self.ability_used = True
             return{"success": True, "message": "Destroyer dodged the hit "}
 
+         
+
+        
