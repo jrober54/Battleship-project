@@ -27,11 +27,11 @@ contributions.csv       Records each of our team members contributions to the
                         project, claimed techniques, and Git commits implemented
 
 2. How To Run The Program
-1. Download or clone our projects repository.
-2. Open a terminal and navigat to the project folder.
-3. Run the following command here:
+- Download or clone our projects repository.
+- Open a terminal and navigat to the project folder.
+- Run the following command here:
 python main.py
--If your computer/laptop uses python3, then run:
+*If your computer/laptop uses python3, then run:
 python3 main.py
 
 3. How To Play Our Game
