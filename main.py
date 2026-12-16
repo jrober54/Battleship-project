@@ -1,7 +1,12 @@
 from board import Board
 from ship import Ship
+"""Two-Player Battleship game with special ship abilities"""
 
 def create_fleet():
+    """Returns a new list of the five ships.
+    Primary author: Christopher Velasquez
+    Techniques: none
+    """
     return [Ship("Aircraft Carrier", 5, "Scan"),
             Ship("Battleship", 4, "Double Shot"),
             Ship("Cruiser", 3, "Repair"),
@@ -9,6 +14,10 @@ def create_fleet():
             Ship("Destroyer", 2, "Dodge")]
 
 def display_enemy_board(board):
+    """Prints the opponents board with unhit ships hidden.
+    Primary author: Christopher Velasquez
+    Techniques: N/A
+    """
     print("  ", end="")
     
     for colu in range(1, board.size + 1):
@@ -30,6 +39,11 @@ def display_enemy_board(board):
         print()    
         
 def place_fleet(player_name, board):
+    """Ask a player to place each ship until every placement is valid.
+    Primary Author: Christopher Velasquez
+    Techniques: N/A
+    """
+    
     print(f"\n{player_name}, place your ships!")
     
     for ship in create_fleet():
@@ -61,10 +75,18 @@ def place_fleet(player_name, board):
     print(f"\n{player_name}'s fleet is ready!")
         
 def has_lost(board):
+    """Return True if every ship on the board is sunk.
+    Primary author: Christopher Velasquez
+    Techniques: N/A
+    """
     ships = set(board.ships.values())
     return bool(ships) and all(ship.check_status() == "Sunk" for ship in ships)
 
 def get_coordinates():
+    """Write...
+    Primary Author: Daniel
+    Techniques:____
+    """
     while True:
         row = input("Enter row (A-J): ").strip().upper()
         colu = input("Enter column (1-10): ").strip()
@@ -78,7 +100,67 @@ def get_coordinates():
             continue
 
         return ord(row) - 65, int(colu) - 1
-
+    
+def use_ability(friendly_board, enemy_board):
+    """Lets the player use one ability. Return True if it has been used.
+    Primary Author: Christopher Velasquez
+    Techniques: N/A
+    """
+    fleet = []
+    for ship in friendly_board.ships.values():
+        if ship not in fleet and ship.name != "Destroyer":
+            fleet.append(ship)
+            
+    for ship in fleet:
+        print(f"- {ship.name}: {ship.ability}")
+        
+    name = input("Type the ship's name: ").strip().lower()
+    
+    for ship in fleet:
+        if ship.name.lower() != name:
+            continue
+        
+        if ship.name == "Cruiser":
+            target = input("Which ship do you want to repair? ").strip().lower()
+            for other in fleet + list(friendly_board.ships.values()):
+                if other.name.lower() == target:
+                    result = ship.activate_ability(friendly_ship = other, 
+                                                   friendly_board = friendly_board)
+                    break
+            else:
+                print("No ship with that name.")
+                return False
+            
+            for row, colu in list(friendly_board.attacked):
+                if friendly_board.grid[row][colu] == "S":
+                    friendly_board.attacked.remove((row, colu))
+        elif ship.name == "Battleship":
+            first = get_coordinates()
+            second = get_coordinates()
+            if (first == second or first in enemy_board.attacked or 
+                second in enemy_board.attacked):
+                print("Pick 2 different, new squares.")
+                return False
+            result = ship.activate_ability(target_cords = [first, second],
+                                           enemy_board = enemy_board)
+        
+        else:
+            target = get_coordinates()
+            direction = "H"
+            if ship.name == "Aircraft Carrier":
+                direction = input("Direction (H/V): ").strip().upper()
+                if direction not in("H", "V"):
+                    print("Invalid direction. ")
+                    return False
+            result = ship.activate_ability(target_cords = target, orientation = direction,
+                                           enemy_board = enemy_board)
+        
+        print(result["message"])
+        return result["success"]
+    
+    print("No ship with that name.")
+    return False
+    
 def take_turn(player_name, friendly_board, enemy_board):
     print(f"\n{player_name}'s turn!")
 
@@ -89,17 +171,35 @@ def take_turn(player_name, friendly_board, enemy_board):
     display_enemy_board(enemy_board)
 
     while True:
-        row, colu = get_coordinates()
-
-        if (row, colu) in enemy_board.attacked:
-            print("Coordinate already attacked. Try again.")
-            continue
-
-        result = enemy_board.receive_attack(row, colu)
-        print(result)
-        break
+        action = input("Attack (A) or use Ability (B)? ").strip().upper()
+        
+        if action == "B":
+            if use_ability(friendly_board, enemy_board):
+                return
+        elif action == "A":
+            row, colu = get_coordinates()
+            if (row, colu) in enemy_board.attacked:
+                print("Coordinate already attacked. Try again.")
+                continue
+            print(enemy_board.receive_attack(row, colu))
+            return
+        else:
+            print("Enter A or B.")
+            
+def switch_players(next_player):
+    """Pushes the board off screen and waits for the next player to attack.
+    Primary author: Christopher Velasquez
+    Techniques: N/A
+    """
+    input("Press Enter when you are done.")
+    print("\n" * 100)
+    input(f"{next_player}, press Enter when ready.")
 
 def main():
+    """Write...
+    Primary Author: Daniel
+    Techniques:____
+    """
     print("Welcome to Battleship!")
 
     player1 = input("Enter Player 1's name: ")
@@ -109,14 +209,10 @@ def main():
     board2 = Board()
 
     place_fleet(player1, board1)
-
-    input("Press Enter to switch players.")
-    print("\n" * 50)
-
+    switch_players(player2)
+    
     place_fleet(player2, board2)
-
-    input("Press Enter to begin the game.")
-    print("\n" * 50)
+    switch_players(player1)
 
     while True:
         take_turn(player1, board1, board2)
@@ -125,17 +221,15 @@ def main():
             print(f"{player1} wins!")
             break
 
-        input("Press Enter to switch players.")
-        print("\n" * 50)
-
+        switch_players(player2)
+        
         take_turn(player2, board2, board1)
 
         if has_lost(board1):
             print(f"{player2} wins!")
             break
 
-        input("Press Enter to switch players.")
-        print("\n" * 50)
+        switch_players(player1)
 
 
 if __name__ == "__main__":
