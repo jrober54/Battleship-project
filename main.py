@@ -83,9 +83,10 @@ def has_lost(board):
     return bool(ships) and all(ship.check_status() == "Sunk" for ship in ships)
 
 def get_coordinates():
-    """Write...
-    Primary Author: Daniel
-    Techniques:____
+    """Prompts the player for valid coordinates and converts
+    them into integer row and column indices.
+    Primary Author: Daniel Awkward
+    Techniques: string methods, input validation, tuple packing
     """
     while True:
         row = input("Enter row (A-J): ").strip().upper()
@@ -162,6 +163,12 @@ def use_ability(friendly_board, enemy_board):
     return False
     
 def take_turn(player_name, friendly_board, enemy_board):
+    """Displays both boards and allows the player to attack
+    a coordinate that has not already been attacked.
+    Primary Author: Daniel Awkward
+    Techniques: f-strings containing expressions, tuple unpacking,
+    set membership
+    """
     print(f"\n{player_name}'s turn!")
 
     print("\nYour board:")
@@ -196,9 +203,11 @@ def switch_players(next_player):
     input(f"{next_player}, press Enter when ready.")
 
 def main():
-    """Write...
-    Primary Author: Daniel
-    Techniques:____
+    """Initializes both players and their boards, allows fleet
+    placement, and alternates turns until a player wins.
+    Primary Author: Daniel Awkward
+    Techniques: object instantiation, f-strings containing
+    expressions, string repetition
     """
     print("Welcome to Battleship!")
 
