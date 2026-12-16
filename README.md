@@ -9,22 +9,19 @@ the University of Maryland, College Park.
 - Jackson Roberts
 
 1. Project Files
-File                    Purpose
-main.py                 Runs our game, manages players turns, ship placements,
-                        attacks, and special abilities.
 
-board.py                Creates and manages the 10x10 game board, displays the
-                        grid, and validates coordinates on the board.
+main.py: Runs our game, manages players turns, ship placements, attacks, and special abilities.
 
-ship.py                 Defines our ships, tracks their health, and manages
-                        their special abilities.
+board.py: Creates and manages the 10x10 game board, displays the grid, and validates coordinates on the board.
 
-player.py               Contains the player class and related player functionality
+ship.py: Defines our ships, tracks their health, and manages
+their special abilities.
 
-test_board.py           Contains board-related tests or demonstrations
+player.py: Contains the player class and related player functionality
 
-contributions.csv       Records each of our team members contributions to the
-                        project, claimed techniques, and Git commits implemented
+test_board.py: Contains board-related tests or demonstrations
+
+contributions.csv: Records each of our team members contributions to the project, claimed techniques, and Git commits implemented
 
 2. How To Run The Program
 - Download or clone our projects repository.
