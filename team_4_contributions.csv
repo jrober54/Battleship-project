@@ -13,5 +13,7 @@ C04-1        Daniel Awkward          board.py   recieve_attack                  
 C04-1        Daniel Awkward          main.py    get_coordniates                                     3         no    90c7df0810bcba4bd3080dcb4ff96fc6db4db70d    indviidual
 C04-1        Daniel Awkward          main.py    take_turn                                           3         no    90c7df0810bcba4bd3080dcb4ff96fc6db4db70d    indviidual
 C04-1        Daniel Awkward          main.py    main                                                4         no    90c7df0810bcba4bd3080dcb4ff96fc6db4db70d    indviidual
-C04-2        Jackson Roberts
+C04-2        Jackson Roberts        ship.py     __init__                                                      no    d10a3579a8a8d6e2c74d9e9c1ebff7754b7152ac    individual          Initializes a ship's name, size, hp, status, ability state, and hits
+C04-2        Jackson Roberts        ship.py     check_status                          1             2         no    d10a3579a8a8d6e2c74d9e9c1ebff7754b7152ac    individual          Calculates remaining HP from the hits set and updates ships status
+C04-2        Jackson Roberts        ship.py     activate_ability                      2             2,6       yes   edba025527ed23a910bc5c1833f67d132715b6f7    individual          Creates and uses each unique ability for the ships 
 C04-3        Joshuel Robinson
