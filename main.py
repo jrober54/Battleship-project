@@ -57,7 +57,7 @@ def place_fleet(player_name, board):
             direction = input("Enter direction (H/V): ").upper()
             
             if len(row_input) != 1 or row_input not in "ABCDEFGHIJ":
-                print("Invalid Column. Try again.")
+                print("Invalid Row. Try again.")
                 continue
             if not colu_input.isdigit() or not 1 <= int(colu_input) <= 10:
                 print("Invalid column. Try again.")
