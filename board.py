@@ -53,6 +53,10 @@ class Board:
         return True
     
     def place_ship(self, ship, row, colu, orientation):
+        """Places a ship on the board if the placement is valid.
+        Primary Author: Daniel Awkward
+        Techniques: tuples, dictionary methods, list methods
+        """
         if ship in self.ships.values():
             return False
         
@@ -87,6 +91,11 @@ class Board:
         return True
 
     def receive_attack(self, row, colu):
+        """Processes an attack, updates the board and ship status,
+        and returns the result of the attack.
+        Primary Author: Daniel Awkward
+        Techniques: sets, tuples, dictionaries, f-strings containing expressions
+        """
         if not self.valid_coordinates(row, colu):
             return "Invalid coordinates"
         
