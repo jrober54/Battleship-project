@@ -1,0 +1,13 @@
+﻿student_key  student_name            file       function                individual_claim    techniques  algorithm   commits                                     contribution_mode   notes
+C04-4        Christopher Velasquez   board.py   __init__                                            8         no    5b7407ff15a05a62d90e148c3baaba029711f273    individual          Initializes the 10x10 board using list comprehensions.    
+C04-4        Christopher Velasquez   board.py   display_board                                       3         no    5b7407ff15a05a62d90e148c3baaba029711f273    individual          Displays the board using f-strings containing expressions.
+C04-4        Christopher Velasquez   board.py   valid_coordinates                    1                        no    5b7407ff15a05a62d90e148c3baaba029711f273    individual          Validates coordinates within the boards boundaries.
+C04-4        Christopher Velasquez   main.py    create_fleet                                                  no    383b53e7939f1df7afb700bff61f2103a19aeec9    individual          Creates the players fleet and assigns each ship with its special ability.
+C04-4        Christopher Velasquez   main.py    display_enemy_board                                           no    383b53e7939f1df7afb700bff61f2103a19aeec9    individual          Displays the opponents board while hiding the ships that have not been hit.
+C04-4        Christopher Velasquez   main.py    place_fleet                          2                        no    383b53e7939f1df7afb700bff61f2103a19aeec9    individual          Handles ship placements and checks for invalid placements that are attempted.
+C04-4        Christopher Velasquez   main.py    has_lost                                                      no    383b53e7939f1df7afb700bff61f2103a19aeec9    individual          Checks whether all ships on a players board have been sunk.
+C04-4        Christopher Velasquez   main.py    use_ability                                                   no    6129137ba8a9f0ea14fac3eabe8395167af93d54    individual          Handles the activation and effects of special ship abilities.
+C04-4        Christopher Velasquez   main.py    switch_players                                                no    6129137ba8a9f0ea14fac3eabe8395167af93d54    individual          Switches between players and hides the previous player's board before the next turn occurs. 
+C04-1        Daniel Awkward
+C04-2        Jackson Roberts
+C04-3        Joshuel Robinson
