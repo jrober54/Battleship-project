@@ -16,7 +16,7 @@ def create_fleet():
 def display_enemy_board(board):
     """Prints the opponents board with unhit ships hidden.
     Primary author: Christopher Velasquez
-    Techniques: N/A
+    Techniques: f-strings containing expressions
     """
     print("  ", end="")
     
@@ -41,7 +41,7 @@ def display_enemy_board(board):
 def place_fleet(player_name, board):
     """Ask a player to place each ship until every placement is valid.
     Primary Author: Christopher Velasquez
-    Techniques: N/A
+    Techniques: f-strings containing expressions
     """
     
     print(f"\n{player_name}, place your ships!")
@@ -105,7 +105,7 @@ def get_coordinates():
 def use_ability(friendly_board, enemy_board):
     """Lets the player use one ability. Return True if it has been used.
     Primary Author: Christopher Velasquez
-    Techniques: N/A
+    Techniques: f-string containing expressions
     """
     fleet = []
     for ship in friendly_board.ships.values():
@@ -196,7 +196,7 @@ def take_turn(player_name, friendly_board, enemy_board):
 def switch_players(next_player):
     """Pushes the board off screen and waits for the next player to attack.
     Primary author: Christopher Velasquez
-    Techniques: N/A
+    Techniques: f-string containing expressions
     """
     input("Press Enter when you are done.")
     print("\n" * 100)
