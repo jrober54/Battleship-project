@@ -13,3 +13,4 @@ def test_valid_ship_placement():
     assert board.grid[0][0] == "S"
     assert board.grid[0][1] == "S"
     assert board.grid[0][2] == "S"
+    
