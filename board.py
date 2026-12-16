@@ -1,6 +1,11 @@
 class Board:
+    """10x10 Battleship board that tracks ships and there attacks."""
     
     def __init__(self):
+        """Creates an empty grid with no ships or attacks.
+        Primary Author: Christopher Velasquez
+        Techniques: comprehensions
+        """
         self.size = 10
         self.grid = [["#" for colu in range(self.size)] 
                      for row in range(self.size)]
@@ -8,6 +13,10 @@ class Board:
         self.attacked = set()
         
     def display_board(self):
+        """Prints the grid with row letters and column numbers.
+        Primary author: Christopher Velasquez
+        Techniques: f-strings containing expressions
+        """
         print("  ", end="")
         
         for colu in range(1, self.size + 1):
@@ -25,6 +34,10 @@ class Board:
             print()
     
     def valid_coordinates(self, row, colu):
+        """Return True if row and colu are integers on the board.
+        Primary Author: Christopher Velasquez
+        Techniques: N/A
+        """
         if not isinstance(row, int) or isinstance (row, bool):
             return False
         
@@ -80,21 +93,22 @@ class Board:
         if (row, colu) in self.attacked:
             return "Coordinate already attacked"
         
-        self.attacked.add((row, colu))
-
         if self.grid[row][colu] == "S":
             ship = self.ships[(row, colu)]
             
             if ship.name == "Destroyer" and not ship.ability_used:
                 ship.ability_used = True
                 return "Destroyer dodged the attack!"
+        
+        self.attacked.add((row, colu))
+        
             
+        if self.grid[row][colu] == "S":
+            ship = self.ships[(row, colu)]
             self.grid[row][colu] = "X"
             ship.hits.add((row, colu))
 
-            status = ship.check_status()
-
-            if status == "Sunk":
+            if ship.check_status() == "Sunk":
                 return f"You sunk the {ship.name}!"
 
             return "Hit!"
