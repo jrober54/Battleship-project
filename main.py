@@ -63,7 +63,81 @@ def place_fleet(player_name, board):
 def has_lost(board):
     ships = set(board.ships.values())
     return bool(ships) and all(ship.check_status() == "Sunk" for ship in ships)
-    
+
+def get_coordinates():
+    while True:
+        row = input("Enter row (A-J): ").strip().upper()
+        colu = input("Enter column (1-10): ").strip()
+
+        if len(row) != 1 or row not in "ABCDEFGHIJ":
+            print("Invalid row. Try again.")
+            continue
+
+        if not colu.isdigit() or not 1 <= int(colu) <= 10:
+            print("Invalid column. Try again.")
+            continue
+
+        return ord(row) - 65, int(colu) - 1
+
+def take_turn(player_name, friendly_board, enemy_board):
+    print(f"\n{player_name}'s turn!")
+
+    print("\nYour board:")
+    friendly_board.display_board()
+
+    print("\nEnemy board:")
+    display_enemy_board(enemy_board)
+
+    while True:
+        row, colu = get_coordinates()
+
+        if (row, colu) in enemy_board.attacked:
+            print("Coordinate already attacked. Try again.")
+            continue
+
+        result = enemy_board.receive_attack(row, colu)
+        print(result)
+        break
 
 def main():
+    print("Welcome to Battleship!")
+
+    player1 = input("Enter Player 1's name: ")
+    player2 = input("Enter Player 2's name: ")
+
+    board1 = Board()
+    board2 = Board()
+
+    place_fleet(player1, board1)
+
+    input("Press Enter to switch players.")
+    print("\n" * 50)
+
+    place_fleet(player2, board2)
+
+    input("Press Enter to begin the game.")
+    print("\n" * 50)
+
+    while True:
+        take_turn(player1, board1, board2)
+
+        if has_lost(board2):
+            print(f"{player1} wins!")
+            break
+
+        input("Press Enter to switch players.")
+        print("\n" * 50)
+
+        take_turn(player2, board2, board1)
+
+        if has_lost(board1):
+            print(f"{player2} wins!")
+            break
+
+        input("Press Enter to switch players.")
+        print("\n" * 50)
+
+
+if __name__ == "__main__":
+    main()
     pass
