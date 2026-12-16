@@ -35,4 +35,10 @@ python3 main.py
 
 4. Annotated Bibliography
 
-5. Contribution Record
+    Milton Bradley Company. (1990). Battleship [Game instructions]. https://www.hasbro.com/common/instruct/Battleship.PDF
+
+6. Contribution Record
+
+Daniel Awkward:
+- created place_ship and receive_attack functions within board.py
+- created get_coordinates, main and take_turn functions within main.py
