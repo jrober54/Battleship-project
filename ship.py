@@ -1,5 +1,10 @@
 class Ship:
+    """Tracks a battleships status, health points, hit locations, and unique ability
+    """
     def __init__(self, name, size, ability):
+        """Creates a new ship object with the ships starting statuses
+        Techniques used: OOP constructor, set to store unique hits 
+        Primary Author: Jackson Roberts"""
         self.name = name
         self.size = size
         self.hp = size
@@ -9,6 +14,9 @@ class Ship:
         self.hits = set()
 
     def check_status(self):
+        """Calculates the ships remaining health based on recorded hits and updates to the different statuses
+        Techniques used: OOP instance, set length calculation, conditional statements
+        Primary Author: Jackson Roberts """
         self.hp = max(0, self.size - len(self.hits))
         if self.hp == 0:
             self.status = "Sunk"
@@ -26,8 +34,11 @@ class Ship:
             friendly_ship=None, 
             friendly_board = None,
     ):
+        """Creates and uses the ships unique ability only if the ship has not been sunk or the ability has not been used already
+        Techniques used: Dictionaries, sets, loops, conditionals and f strings
+        Primary Author: Jackson Roberts"""
         if self.check_status() == "Sunk":
-            return {"success": False, "message": f"{self.name} is sunk and cannout use its ability"}
+            return {"success": False, "message": f"{self.name} is sunk and cannot use its ability"}
         if self.ability_used:
             return{"success": False, "message": f"{self.name}'s ability has already been used"}
 
