@@ -8,6 +8,10 @@ C04-4        Christopher Velasquez   main.py    place_fleet                     
 C04-4        Christopher Velasquez   main.py    has_lost                                                      no    383b53e7939f1df7afb700bff61f2103a19aeec9    individual          Checks whether all ships on a players board have been sunk.
 C04-4        Christopher Velasquez   main.py    use_ability                                                   no    6129137ba8a9f0ea14fac3eabe8395167af93d54    individual          Handles the activation and effects of special ship abilities.
 C04-4        Christopher Velasquez   main.py    switch_players                                                no    6129137ba8a9f0ea14fac3eabe8395167af93d54    individual          Switches between players and hides the previous player's board before the next turn occurs. 
-C04-1        Daniel Awkward
+C04-1        Daniel Awkward          board.py   place_ship                                          3         no    c8618d26f8c5a24dd643283e190abf1fefe71da6    indviidual
+C04-1        Daniel Awkward          board.py   recieve_attack                                      4         no    c8618d26f8c5a24dd643283e190abf1fefe71da6    indviidual
+C04-1        Daniel Awkward          main.py    get_coordniates                                     3         no    90c7df0810bcba4bd3080dcb4ff96fc6db4db70d    indviidual
+C04-1        Daniel Awkward          main.py    take_turn                                           3         no    90c7df0810bcba4bd3080dcb4ff96fc6db4db70d    indviidual
+C04-1        Daniel Awkward          main.py    main                                                4         no    90c7df0810bcba4bd3080dcb4ff96fc6db4db70d    indviidual
 C04-2        Jackson Roberts
 C04-3        Joshuel Robinson
