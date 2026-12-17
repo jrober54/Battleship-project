@@ -19,11 +19,14 @@ their special abilities.
 
 - player.py: Contains the player class and related player functionality
 
-- test_project.py: 
+- game.py: Tracks turns, the winer, and loads the fleet
+
+- test_project.py: Tests for ship placement,  status, and Sonar
 
 - contributions.csv: Records each of our team members contributions to the project, claimed techniques, and Git commits implemented
 
-- 
+- fleet.json: Names, sizes, and abilities of the five ships
+ 
 
 2. How To Run The Program
 - Download or clone our projects repository.
