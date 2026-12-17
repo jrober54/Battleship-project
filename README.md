@@ -83,5 +83,5 @@ Christopher Velasquez:
 - created create_fleet, display_enemy_board, place_fleet, has_lost, use_ability, abd switch_players functions within main.py
 
 Jackson Roberts:
--created __init__ in Ship class
--created check_status, activate_ability
+- created __init__ in Ship class
+- created check_status, activate_ability
