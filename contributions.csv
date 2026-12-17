@@ -1,12 +1,12 @@
 ﻿student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
 C04-4,Christopher Velasquez,board.py,Board.__init__,,8,no,5b7407ff15a05a62d90e148c3baaba029711f273,individual,Initializes the 10x10 board using list comprehensions.
 C04-4,Christopher Velasquez,board.py,Board.display_board,,3,no,5b7407ff15a05a62d90e148c3baaba029711f273,individual,Displays the board using f-strings containing expressions.
-C04-4,Christopher Velasquez,board.py,Board.valid_coordinates,1,,no,5b7407ff15a05a62d90e148c3baaba029711f273,individual,Validates coordinates within the board boundaries.
+C04-4,Christopher Velasquez,board.py,Board.valid_coordinates,,,no,5b7407ff15a05a62d90e148c3baaba029711f273,individual,Validates coordinates within the board boundaries.
 C04-4,Christopher Velasquez,main.py,create_fleet,,,no,383b53e7939f1df7afb700bff61f2103a19aeec9,individual,Creates the players fleet and assigns each ship its special ability.
 C04-4,Christopher Velasquez,main.py,display_enemy_board,,,no,383b53e7939f1df7afb700bff61f2103a19aeec9,individual,Displays the opponents board while hiding ships that have not been hit.
 C04-4,Christopher Velasquez,main.py,place_fleet,2,,no,383b53e7939f1df7afb700bff61f2103a19aeec9,individual,Handles ship placements and checks for invalid placements.
 C04-4,Christopher Velasquez,main.py,has_lost,,,no,383b53e7939f1df7afb700bff61f2103a19aeec9,individual,Checks whether all ships have been sunk.
-C04-4,Christopher Velasquez,main.py,use_ability,,,no,6129137ba8a9f0ea14fac3eabe8395167af93d54,individual,Handles activation and effects of special ship abilities.
+C04-4,Christopher Velasquez,main.py,use_ability,1,,no,6129137ba8a9f0ea14fac3eabe8395167af93d54,individual,Handles activation and effects of special ship abilities.
 C04-4,Christopher Velasquez,main.py,switch_players,,,no,6129137ba8a9f0ea14fac3eabe8395167af93d54,individual,Switches between players and hides the previous board.
 C04-1,Daniel Awkward,board.py,Board.place_ship,1,3,no,c8618d26f8c5a24dd643283e190abf1fefe71da6,individual,Places a ship on the board if the placement is valid.
 C04-1,Daniel Awkward,board.py,Board.recieve_attack,1,4,no,c8618d26f8c5a24dd643283e190abf1fefe71da6,individual,Processes an attack updates the board and ship status and returns the result of the attack.
