@@ -32,6 +32,7 @@ python main.py
 python3 main.py
 
 3. How To Play Our Game
+
 Battleship is a two-player game where each player attempts to sink all five of their opponent's ships first.
 
 Starting Game:
