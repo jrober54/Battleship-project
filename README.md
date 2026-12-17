@@ -10,18 +10,20 @@ the University of Maryland, College Park.
 
 1. Project Files
 
-main.py: Runs our game, manages players turns, ship placements, attacks, and special abilities.
+- main.py: Runs our game, manages players turns, ship placements, attacks, and special abilities.
 
-board.py: Creates and manages the 10x10 game board, displays the grid, and validates coordinates on the board.
+- board.py: Creates and manages the 10x10 game board, displays the grid, and validates coordinates on the board.
 
-ship.py: Defines our ships, tracks their health, and manages
+- ship.py: Defines our ships, tracks their health, and manages
 their special abilities.
 
-player.py: Contains the player class and related player functionality
+- player.py: Contains the player class and related player functionality
 
-test_board.py: Contains board-related tests or demonstrations
+- test_project.py: 
 
-contributions.csv: Records each of our team members contributions to the project, claimed techniques, and Git commits implemented
+- contributions.csv: Records each of our team members contributions to the project, claimed techniques, and Git commits implemented
+
+- 
 
 2. How To Run The Program
 - Download or clone our projects repository.
@@ -72,16 +74,52 @@ The game ends when one players loses all of their five ships. The other player i
 
     Milton Bradley Company. (1990). Battleship [Game instructions]. https://www.hasbro.com/common/instruct/Battleship.PDF
 
+5. Testing
+
+Setup: python3 -m pip install pytest
+Run from the repository root: python3 -m pytest
+
+Test and What It Checks:
+- test_ship_check: If a ship goes from Afloat to Damaged to Sunk
+- test_submarine_ability: If Sonar detects a ship at the board's edge
+- test_valid_ship_placement: If a ship can be placed horizontally
+- 
+
+Manual Case 1: Invalid Input and Recovery
+- Start game: place both fleets and begin Player 1's turn first.
+- Inputs: 'A', then row '2', column 'A', then row 'A', column '1'.
+- Expected output: "Invalid row. Try again." appears. The game asks again for another input, then after new inputs are placed, it fires at A1
+- Observed: Pass: The invalid entries, Row A and column A returns a Try again output. After we implement Row A and column 1, we get a valid postion. 
+
+Manual Case 2: Complete gameplay
+- Start: both players place ships vertically in row A, in this order:
+Aircraft Carrier column 1, Battleship column 2, Cruiser column 3, Submarine column 4, and Destroyer column 5
+- Input: player 1 attacks A1-E1, A2-D2, A3-C3, A4-C4, A5, A5 again, and finally B5. Player 2 attacks J1-J10, then I1-I7
+- Expected output: The first A5 shot is dodged by Destroyer, and after B5, Player 1 is deemed as the winner.
+- Observed: Pass: The first A5 shot printed "Destroyer dodged the attack!", the second attack printed "Hit!" This sank the Destroyer and Player 1 wins.
+
+Limitations:
+- Players can scroll up in the terminal to see the previous player's board.
+
 6. Contribution Record
 
-Daniel Awkward:
-- created place_ship and receive_attack functions within board.py
-- created get_coordinates, main and take_turn functions within main.py
+View [team_4_contributions.csv](team_4_contributions.csv)
 
-Christopher Velasquez:
-- created __init__ in Board class, display_board, and valid_coordinates within board.py
-- created create_fleet, display_enemy_board, place_fleet, has_lost, use_ability, abd switch_players functions within main.py
+7. Significant Algorithm
 
-Jackson Roberts:
-- created __init__ in Ship class
-- created check_status, activate_ability
+'Ship.activate_ability' in ship.py decides what an ability does:
+- Rejects a request if the ship has been sunk or has already used its ability
+- Picks the behavior for the ship: Scan 3 squares in a line, search a 2x2 area, repair a hit ship, or fire two shots. 
+- Skips sqaures off the board when it is scanning or searching
+- Returns a success value and a message
+
+Working example: Cruiser is at row 8, columns 7-9, Sonar at (8,9) covers (8,9), (8, 10), (9, 9), (9, 10). Column 10 is off the board, so only (8, 9) and (9, 9) will be checked here. (8, 9) holds the ship, so the result is "Sonar Result: Contact made"
+
+8. Grader's Guide
+- Python 3.13. The game does not require any extra packages; tests need pytest to be implemented
+- Launch: 'python3 main.py'
+- Full game walkthrough: View our Manual Case 2 for inputs
+- Features: Place ships at the start, then it prompts you to either attack (A) or abilities(B), and Destroyer dodge (first hit on the ship)
+- Algorithm: 'Ship.activate_ability' in ship.py, explained above
+- Attribution: team_4_contributions.csv. Testing: see our teams Testing sections/py's
+Known limitations: View our limitations portion in Testing

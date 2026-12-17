@@ -1,3 +1,4 @@
+import json
 from board import Board
 from ship import Ship
 from game import Game, load_fleet
@@ -5,9 +6,9 @@ from game import Game, load_fleet
 """Two-Player Battleship game with special ship abilities"""
 
 def create_fleet():
-    """Returns a new list of the five ships.
-    Primary author: Christopher Velasquez
-    Techniques: none
+    """Loads the five ships from ships.json and returns them.
+    Primary Author: Christopher Velasquez
+    Techniques: with statements; json.load()
     """
     return load_fleet()
 
