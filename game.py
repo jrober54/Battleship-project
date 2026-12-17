@@ -42,6 +42,44 @@ class Game:
         self.game_over = True
         return self.winner
 
+    def resolve_turn(self, row, colu):
+        """Validate a normal attack and update the game state."""
+        if self.game_over:
+            return {
+                "success": False,
+                "message": "The game is already over."
+            }
+
+        if not self.player1.get_ships() or not self.player2.get_ships():
+            return {
+                "success": False,
+                "message": "Both players need a fleet first."
+            }
+
+        if self.active_player is self.player1:
+            opponent = self.player2
+        else:
+            opponent = self.player1
+
+        if not opponent.board.valid_coordinates(row, colu):
+            return {
+                "success": False,
+                "message": "Invalid coordinates. Try again."
+            }
+
+        if (row, colu) in opponent.board.attacked:
+            return {
+                "success": False,
+                "message": "Coordinate already attacked. Try again."
+            }
+
+        message = self.active_player.attack(opponent, row, colu)
+        self.check_winner()
+
+        if not self.game_over:
+            self.switch_turn()
+
+        return {"success": True, "message": message}
 def load_fleet(filename="fleet.json"):
     """Read ship data, validate it, and create a new fleet."""
     with open(filename, "r", encoding="utf-8") as file:

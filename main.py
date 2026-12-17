@@ -160,7 +160,7 @@ def use_ability(friendly_board, enemy_board):
     print("No ship with that name.")
     return False
     
-def take_turn(player_name, friendly_board, enemy_board):
+def take_turn(player_name, friendly_board, enemy_board, game):
     """Displays both boards and allows the player to attack
     a coordinate that has not already been attacked.
     Primary Author: Daniel Awkward
@@ -180,15 +180,18 @@ def take_turn(player_name, friendly_board, enemy_board):
         
         if action == "B":
             if use_ability(friendly_board, enemy_board):
+                game.check_winner()
+                if not game.game_over:
+                     game.switch_turn()
                 return
+
         elif action == "A":
             row, colu = get_coordinates()
-            if (row, colu) in enemy_board.attacked:
-                print("Coordinate already attacked. Try again.")
-                continue
-            print(enemy_board.receive_attack(row, colu))
-            return
-        else:
+            result = game.resolve_turn(row, colu)
+            print(result["message"])
+            if result["success"]:
+                return
+        else:    
             print("Enter A or B.")
             
 def switch_players(next_player):
@@ -224,22 +227,22 @@ def main():
     switch_players(player1)
 
     while True:
-        take_turn(player1, board1, board2)
+        take_turn(player1, board1, board2,game)
 
         if game.check_winner() is not None:
             print(f"{player1} wins!")
             break
 
-        game.switch_turn()
+       
         switch_players(game.active_player.name)
 
-        take_turn(player2, board2, board1)
+        take_turn(player2, board2, board1, game)
 
         if game.check_winner() is not None:
             print(f"{player2} wins!")
             break
 
-        game.switch_turn()
+        
         switch_players(game.active_player.name)
 
 if __name__ == "__main__":
