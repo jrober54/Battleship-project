@@ -8,7 +8,12 @@ class Game:
 
 
     def __init__(self, player1_name, player2_name):
-        """Create two players and initialize the game state."""
+        """   Create two players and initialize the game state.
+
+        Primary author: Joshuel Robinson
+        Technique 11: Composition of two custom classes.
+        
+        """
         self.player1 = Player(player1_name)
         self.player2 = Player(player2_name)
         self.active_player = self.player1
@@ -16,7 +21,10 @@ class Game:
         self.winner = None
 
     def switch_turn(self):
-        """SSitch the active player unless the game has ended"""
+        """Switch the active player unless the game has ended.
+
+        Primary author: Joshuel Robinson
+        """
         if self.game_over:
             return None
 
@@ -28,7 +36,10 @@ class Game:
         return self.active_player
 
     def check_winner(self):
-        """Record and return the winner, or None while play continues."""
+        """Record and return the winner, or None while play continues.
+
+        Primary author: Joshuel Robinson
+        """
         if self.game_over:
             return self.winner
 
@@ -43,7 +54,10 @@ class Game:
         return self.winner
 
     def resolve_turn(self, row, colu):
-        """Validate a normal attack and update the game state."""
+        """Validate a normal attack and update the game state.
+
+        Primary author: Joshuel Robinson
+        """
         if self.game_over:
             return {
                 "success": False,
@@ -81,7 +95,11 @@ class Game:
 
         return {"success": True, "message": message}
 def load_fleet(filename="fleet.json"):
-    """Read ship data, validate it, and create a new fleet."""
+    """Read ship data, validate it, and create a new fleet.
+
+    Primary author: Joshuel Robinson
+    Technique 12: JSON loading using json.load().
+    """
     with open(filename, "r", encoding="utf-8") as file:
         data = json.load(file)
 

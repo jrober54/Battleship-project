@@ -103,7 +103,7 @@ Limitations:
 
 6. Contribution Record
 
-View [team_4_contributions.csv](team_4_contributions.csv)
+View [contributions.csv](contributions.csv)
 
 7. Significant Algorithm
 
@@ -121,5 +121,5 @@ Working example: Cruiser is at row 8, columns 7-9, Sonar at (8,9) covers (8,9), 
 - Full game walkthrough: View our Manual Case 2 for inputs
 - Features: Place ships at the start, then it prompts you to either attack (A) or abilities(B), and Destroyer dodge (first hit on the ship)
 - Algorithm: 'Ship.activate_ability' in ship.py, explained above
-- Attribution: team_4_contributions.csv. Testing: see our teams Testing sections/py's
+- Attribution: contributions.csv. Testing: see our teams Testing sections/py's
 Known limitations: View our limitations portion in Testing

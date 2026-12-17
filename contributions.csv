@@ -1,0 +1,23 @@
+﻿student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
+C04-4,Christopher Velasquez,board.py,Board.__init__,,8,no,5b7407ff15a05a62d90e148c3baaba029711f273,individual,Initializes the 10x10 board using list comprehensions.
+C04-4,Christopher Velasquez,board.py,Board.display_board,,3,no,5b7407ff15a05a62d90e148c3baaba029711f273,individual,Displays the board using f-strings containing expressions.
+C04-4,Christopher Velasquez,board.py,Board.valid_coordinates,1,,no,5b7407ff15a05a62d90e148c3baaba029711f273,individual,Validates coordinates within the board boundaries.
+C04-4,Christopher Velasquez,main.py,create_fleet,,,no,383b53e7939f1df7afb700bff61f2103a19aeec9,individual,Creates the players fleet and assigns each ship its special ability.
+C04-4,Christopher Velasquez,main.py,display_enemy_board,,,no,383b53e7939f1df7afb700bff61f2103a19aeec9,individual,Displays the opponents board while hiding ships that have not been hit.
+C04-4,Christopher Velasquez,main.py,place_fleet,2,,no,383b53e7939f1df7afb700bff61f2103a19aeec9,individual,Handles ship placements and checks for invalid placements.
+C04-4,Christopher Velasquez,main.py,has_lost,,,no,383b53e7939f1df7afb700bff61f2103a19aeec9,individual,Checks whether all ships have been sunk.
+C04-4,Christopher Velasquez,main.py,use_ability,,,no,6129137ba8a9f0ea14fac3eabe8395167af93d54,individual,Handles activation and effects of special ship abilities.
+C04-4,Christopher Velasquez,main.py,switch_players,,,no,6129137ba8a9f0ea14fac3eabe8395167af93d54,individual,Switches between players and hides the previous board.
+C04-1,Daniel Awkward,board.py,Board.place_ship,,3,no,c8618d26f8c5a24dd643283e190abf1fefe71da6,individual,
+C04-1,Daniel Awkward,board.py,Board.recieve_attack,,4,no,c8618d26f8c5a24dd643283e190abf1fefe71da6,individual,
+C04-1,Daniel Awkward,main.py,get_coordinates,,3,no,90c7df0810bcba4bd3080dcb4ff96fc6db4db70d,individual,
+C04-1,Daniel Awkward,main.py,take_turn,,3,no,90c7df0810bcba4bd3080dcb4ff96fc6db4db70d,individual,
+C04-1,Daniel Awkward,main.py,main,,4,no,90c7df0810bcba4bd3080dcb4ff96fc6db4db70d,individual,
+C04-2,Jackson Roberts,ship.py,Ship.__init__,,,no,d10a3579a8a8d6e2c74d9e9c1ebff7754b7152ac,individual,"Initializes a ship's name, size, hp, status, ability state, and hits."
+C04-2,Jackson Roberts,ship.py,Ship.check_status,1,2,no,d10a3579a8a8d6e2c74d9e9c1ebff7754b7152ac,individual,Calculates remaining HP from the hits set and updates ship status.
+C04-2,Jackson Roberts,ship.py,Ship.activate_ability,2,2;6,yes,edba025527ed23a910bc5c1833f67d132715b6f7,individual,Creates and uses each unique ability for the ships.
+C04-3,Joshuel Robinson,game.py,Game.__init__,,11,no,064aea1bc2a316c2d7dda31e7b1db975d7608f00,individual,Game contains two Player instances.
+C04-3,Joshuel Robinson,game.py,Game.switch_turn,,,no,064aea1bc2a316c2d7dda31e7b1db975d7608f00,individual,Manages active player transitions.
+C04-3,Joshuel Robinson,game.py,Game.check_winner,,,no,064aea1bc2a316c2d7dda31e7b1db975d7608f00,individual,Determines the winner and updates game status.
+C04-3,Joshuel Robinson,game.py,Game.resolve_turn,1,,no,5fbe5dac7259cef0a138c3c4c4f655312026c075,individual,Validates attacks and updates game state.
+C04-3,Joshuel Robinson,game.py,load_fleet,2,12,no,064aea1bc2a316c2d7dda31e7b1db975d7608f00,individual,Loads JSON fleet data and validates ship attributes.

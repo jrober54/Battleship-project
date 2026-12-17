@@ -13,3 +13,13 @@ def test_valid_ship_placement():
     assert board.grid[0][0] == "S"
     assert board.grid[0][1] == "S"
     assert board.grid[0][2] == "S"
+def test_attack_without_fleets():
+    """Verify that attacks are rejected before fleets are placed."""
+    from game import Game
+
+    game = Game("Josh", "Test")
+    result = game.resolve_turn(0, 0)
+
+    assert result["success"] is False
+    assert result["message"] == "Both players need a fleet first."
+    assert game.active_player is game.player1
