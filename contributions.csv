@@ -9,10 +9,10 @@ C04-4,Christopher Velasquez,main.py,has_lost,,,no,383b53e7939f1df7afb700bff61f21
 C04-4,Christopher Velasquez,main.py,use_ability,,,no,6129137ba8a9f0ea14fac3eabe8395167af93d54,individual,Handles activation and effects of special ship abilities.
 C04-4,Christopher Velasquez,main.py,switch_players,,,no,6129137ba8a9f0ea14fac3eabe8395167af93d54,individual,Switches between players and hides the previous board.
 C04-1,Daniel Awkward,board.py,Board.place_ship,,3,no,c8618d26f8c5a24dd643283e190abf1fefe71da6,individual,Places a ship on the board if the placement is valid.
-C04-1,Daniel Awkward,board.py,Board.recieve_attack,,4,no,c8618d26f8c5a24dd643283e190abf1fefe71da6,individual,Processes an attack, updates the board and ship status, and returns the result of the attack.
+C04-1,Daniel Awkward,board.py,Board.recieve_attack,,4,no,c8618d26f8c5a24dd643283e190abf1fefe71da6,individual,Processes an attack updates the board and ship status and returns the result of the attack.
 C04-1,Daniel Awkward,main.py,get_coordinates,,3,no,90c7df0810bcba4bd3080dcb4ff96fc6db4db70d,individual,Prompts the player for valid coordinates and conver them into integer row and column indices.
 C04-1,Daniel Awkward,main.py,take_turn,,3,no,90c7df0810bcba4bd3080dcb4ff96fc6db4db70d,individual,Displays both boards and allows the player to attack a coordinate that has not already been attacked.
-C04-1,Daniel Awkward,main.py,main,,4,no,90c7df0810bcba4bd3080dcb4ff96fc6db4db70d,individual,Initializes both players and their boards, allows fleet placement, and alternates turns until a player wins.
+C04-1,Daniel Awkward,main.py,main,,4,no,90c7df0810bcba4bd3080dcb4ff96fc6db4db70d,individual,Initializes both players and their boards allows fleet placement and alternates turns until a player wins.
 C04-2,Jackson Roberts,ship.py,Ship.__init__,,,no,d10a3579a8a8d6e2c74d9e9c1ebff7754b7152ac,individual,"Initializes a ship's name, size, hp, status, ability state, and hits."
 C04-2,Jackson Roberts,ship.py,Ship.check_status,1,2,no,d10a3579a8a8d6e2c74d9e9c1ebff7754b7152ac,individual,Calculates remaining HP from the hits set and updates ship status.
 C04-2,Jackson Roberts,ship.py,Ship.activate_ability,2,2;6,yes,edba025527ed23a910bc5c1833f67d132715b6f7,individual,Creates and uses each unique ability for the ships.
