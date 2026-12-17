@@ -1,5 +1,7 @@
 from board import Board
 from ship import Ship
+from game import Game, load_fleet
+
 """Two-Player Battleship game with special ship abilities"""
 
 def create_fleet():
@@ -7,11 +9,7 @@ def create_fleet():
     Primary author: Christopher Velasquez
     Techniques: none
     """
-    return [Ship("Aircraft Carrier", 5, "Scan"),
-            Ship("Battleship", 4, "Double Shot"),
-            Ship("Cruiser", 3, "Repair"),
-            Ship("Submarine", 3, "Sonar"),
-            Ship("Destroyer", 2, "Dodge")]
+    return load_fleet()
 
 def display_enemy_board(board):
     """Prints the opponents board with unhit ships hidden.
@@ -205,8 +203,10 @@ def main():
     player1 = input("Enter Player 1's name: ")
     player2 = input("Enter Player 2's name: ")
 
-    board1 = Board()
-    board2 = Board()
+    game = Game(player1, player2)
+
+    board1 = game.player1.board
+    board2 = game.player2.board
 
     place_fleet(player1, board1)
     switch_players(player2)
@@ -217,20 +217,21 @@ def main():
     while True:
         take_turn(player1, board1, board2)
 
-        if has_lost(board2):
+        if game.check_winner() is not None:
             print(f"{player1} wins!")
             break
 
-        switch_players(player2)
-        
+        game.switch_turn()
+        switch_players(game.active_player.name)
+
         take_turn(player2, board2, board1)
 
-        if has_lost(board1):
+        if game.check_winner() is not None:
             print(f"{player2} wins!")
             break
 
-        switch_players(player1)
-
+        game.switch_turn()
+        switch_players(game.active_player.name)
 
 if __name__ == "__main__":
     main()

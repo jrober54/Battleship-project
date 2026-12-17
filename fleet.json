@@ -1,0 +1,7 @@
+[
+    {"name": "Aircraft Carrier", "size": 5, "ability": "Scan"},
+    {"name": "Battleship", "size": 4, "ability": "Double Shot"},
+    {"name": "Cruiser", "size": 3, "ability": "Repair"},
+    {"name": "Submarine", "size": 3, "ability": "Sonar"},
+    {"name": "Destroyer", "size": 2, "ability": "Dodge"}
+]
